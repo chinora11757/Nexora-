@@ -1,35 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nexora</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0b1220;color:#fff;text-align:center}
-header{padding:20px;font-size:28px;font-weight:bold}
-.hero{padding:80px 20px}
-.hero h1{font-size:42px;margin-bottom:15px}
-.hero p{color:#cbd5e1;font-size:18px;margin-bottom:30px}
-.btn{display:inline-block;background:#2563eb;color:#fff;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:bold}
-section{padding:50px 20px}
-.card{background:#162033;margin:15px auto;padding:25px;border-radius:16px;max-width:500px}
-footer{padding:25px;color:#94a3b8}
-</style>
-</head>
-<body>
-<header>NEXORA</header>
-<div class="hero">
-<h1>Welcome to Nexora</h1>
-<p>Smart solutions for a better tomorrow.</p>
-<a class="btn" href="#services">Get Started</a>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#f0f2f5;color:#111}
+.top{position:sticky;top:0;background:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 5px #ccc;z-index:5}
+.logo{color:#1877f2;font-size:30px;font-weight:bold}.icons{font-size:22px;letter-spacing:12px}
+.nav{display:flex;justify-content:space-around;background:#fff;padding:10px;font-size:24px;border-top:1px solid #ddd}
+.wrap{max-width:600px;margin:auto;padding:12px}
+.box,.post{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:0 1px 3px #ccc}
+.row{display:flex;gap:10px;align-items:center}.ava{width:44px;height:44px;border-radius:50%;background:#1877f2;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px}
+input{width:100%;padding:12px;border:0;border-radius:25px;background:#f0f2f5;font-size:16px}
+button{background:#1877f2;color:#fff;border:0;padding:10px 18px;border-radius:8px;font-weight:bold;margin-top:10px}
+.name{font-weight:bold}.time{color:#777;font-size:13px}.text{margin:12px 0;font-size:17px;line-height:1.4}
+.pic{height:260px;border-radius:10px;background:linear-gradient(135deg,#1877f2,#8b5cf6);display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;font-weight:bold}
+.actions{display:flex;justify-content:space-around;border-top:1px solid #ddd;margin-top:12px;padding-top:10px}
+.actions span{cursor:pointer;color:#555;font-weight:bold}.liked{color:#1877f2!important}
+.comment{margin-top:10px}.chat{display:none;position:fixed;inset:0;background:#fff;z-index:10;flex-direction:column}
+.chathead{padding:15px;background:#1877f2;color:#fff;font-weight:bold;font-size:20px}
+.msgs{flex:1;padding:15px;overflow:auto}.msg{background:#e4e6eb;padding:10px 14px;border-radius:18px;margin:8px 0;max-width:75%}
+.me{background:#1877f2;color:#fff;margin-left:auto}.send{display:flex;gap:8px;padding:10px}.send button{margin:0}
+</style></head><body>
+<div class="top"><div class="logo">nexora</div><div class="icons">🔍 💬</div></div>
+<div class="nav"><span>🏠</span><span>👥</span><span>📺</span><span onclick="openChat()">💬</span><span>🔔</span></div>
+<div class="wrap">
+<div class="box"><div class="row"><div class="ava">G</div><input id="newPost" placeholder="What's on your mind?"></div>
+<button onclick="addPost()">Post</button></div>
+<div id="feed"></div>
 </div>
-<section id="services">
-<h2>Our Services</h2>
-<div class="card"><h3>Fast Service</h3><p>Quick and reliable support.</p></div>
-<div class="card"><h3>Quality Work</h3><p>We deliver excellent results.</p></div>
-<div class="card"><h3>Trusted Team</h3><p>Your satisfaction is our priority.</p></div>
-</section>
-<footer>© 2026 Nexora. All rights reserved.</footer>
-</body>
-</html>
+<div class="chat" id="chat"><div class="chathead"><span onclick="closeChat()">←</span> Nexora Chat</div>
+<div class="msgs" id="msgs"><div class="msg">Hello 👋 Welcome to Nexora!</div></div>
+<div class="send"><input id="chatInput" placeholder="Type message..."><button onclick="sendMsg()">Send</button></div></div>
+<script>
+let posts=[
+{name:"Nexora",time:"2 hrs",text:"Welcome to Nexora 🎉 Scroll, post, like and chat with friends!",pic:"NEXORA",likes:128,comments:["Nice one! 🔥","I love this app ❤️"]},
+{name:"Glo Ria",time:"5 hrs",text:"My first post on Nexora 😍",pic:"Hello World",likes:56,comments:["Beautiful!"]},
+{name:"Nexora Team",time:"Yesterday",text:"More features are coming soon. Stay tuned!",pic:"Coming Soon 🚀",likes:342,comments:["We are waiting!"]}
+];
+function show(){
+http://document.getElementById("feed").innerHTML=posts.map((p,i)=>`
+<div class="post"><div class="row"><div class="ava">${p.name[0]}</div><div><div class="name">${p.name}</div><div class="time">${p.time} · 🌍</div></div></div>
+<div class="text">${p.text}</div><div class="pic">${p.pic}</div>
+<div class="actions"><span id="like${i}" onclick="like(${i})">👍 Like (${p.likes})</span><span>💬 Comment (${p.comments.length})</span><span onclick="alert('Post shared!')">↗ Share</span></div>
+${p.comments.map(c=>`<div class="comment"><b>Friend:</b> ${c}</div>`).join("")}
+<div class="row" style="margin-top:10px"><input id="c${i}" placeholder="Write a comment..."><button style="margin:0" onclick="comment(${i})">Send</button></div></div>`).join("");
+}
+function like(i){posts[i].likes++;show()}
+function comment(i){let v=document.getElementById("c"+i).value;if(v){posts[i].comments.push(v);show()}}
+function addPost(){let v=document.getElementById("newPost").value;if(v){posts.unshift({name:"Glo Ria",time:"Just now",text:v,pic:"My Post ✨",likes:0,comments:[]});document.getElementById("newPost").value="";show()}}
+function openChat(){document.getElementById("chat").style.display="flex"}
+function closeChat(){document.getElementById("chat").style.display="none"}
+function sendMsg(){let v=document.getElementById("chatInput").value;if(!v)return;
+http://document.getElementById("msgs").innerHTML+=`<div class="msg me">${v}</div>`;
+http://document.getElementById("chatInput").value="";
+setTimeout(()=>{document.getElementById("msgs").innerHTML+=`<div class="msg">Okay 😊</div>`},700)}
+show();
+</script></body></html>
