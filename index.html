@@ -9,8 +9,12 @@ http://body.dark .top,body.dark .box,body.dark .post,body.dark .item,body.dark .
 http://body.dark input,body.dark select{background:#3a3b3c;color:#e4e6eb;border-color:#4e4f50}
 http://body.dark #auth{background:#18191a}
 http://body.saver .story{height:105px}
-#enter{display:none}
+#enter,.tab{display:none}
 #enter:checked~#auth{display:none}
+.authcard{display:none}
+#tabSignup:checked~#auth #signupCard{display:block}
+#tabLogin:checked~#auth #loginCard{display:block}
+#tabForgot:checked~#auth #forgotCard{display:block}
 #auth{position:fixed;inset:0;background:#f0f2f5;z-index:99;overflow:auto;padding:24px 16px;text-align:center}
 .logoBig{color:#0866ff;font-size:56px;font-weight:800;letter-spacing:-3px}
 .tag{font-size:19px;margin-bottom:18px}
@@ -20,6 +24,8 @@ http://body.saver .story{height:105px}
 .bigbtn{display:block;text-align:center;width:100%;padding:14px;border:0;border-radius:7px;background:#0866ff;color:#fff;font-size:19px;font-weight:bold;cursor:pointer}
 .green{background:#42b72a}
 .small{color:#65676b;font-size:13px}
+.link{display:block;text-align:center;color:#0866ff;font-weight:600;margin-top:16px;cursor:pointer;font-size:15px}
+.err{color:#e41e3f;min-height:20px;margin-bottom:7px;font-size:14px}
 .top{position:sticky;top:0;background:#fff;z-index:10;box-shadow:0 1px 5px rgba(0,0,0,.18)}
 .toprow{display:flex;justify-content:space-between;align-items:center;padding:7px 14px 3px}
 .logo{color:#0866ff;font-size:31px;font-weight:800;letter-spacing:-1px}
@@ -60,7 +66,25 @@ http://body.dark .comment span{background:#3a3b3c}
 h2{padding:16px 14px 4px}
 </style>
 <script>
-var myName="Jason Chinora",postNum=0;
+var postNum=0;
+function saveUser(){
+try{
+var n=document.getElementById("fname").value+" "+document.getElementById("sname").value;
+var u={name:n,email:document.getElementById("semail").value.trim(),pass:document.getElementById("spass").value,dob:document.getElementById("dob").value};
+http://localStorage.setItem("nexoraUser",JSON.stringify(u));
+}catch(x){}}
+function resetPass(){
+var e=document.getElementById("femail").value.trim();
+var p=document.getElementById("newpass").value;
+var msg=document.getElementById("fmsg");
+var u=null;
+try{u=JSON.parse(localStorage.getItem("nexoraUser")||"null");}catch(x){}
+if(!u){msg.style.color="#e41e3f";msg.innerHTML="No account found on this phone. Sign up first.";return;}
+if(e!==u.email){msg.style.color="#e41e3f";msg.innerHTML="This email is not the account email.";return;}
+if(p.length<6){msg.style.color="#e41e3f";msg.innerHTML="New password must be at least 6 characters.";return;}
+http://u.pass=p;
+try{localStorage.setItem("nexoraUser",JSON.stringify(u));}catch(x){}
+http://msg.style.color="#42b72a";msg.innerHTML="Password changed ✅ Tap Log in below.";}
 function go(id,n){var p=document.getElementsByClassName("page");
 for(var i=0;i<p.length;i++)p[i].className="page";
 http://document.getElementById(id).className="page show";
@@ -87,9 +111,12 @@ function toggleDark(el){el.classList.toggle("on");document.body.classList.toggle
 function toggleSaver(el){el.classList.toggle("on");document.body.classList.toggle("saver");}
 </script></head><body>
 <input type="checkbox" id="enter">
+<input type="radio" name="authTab" id="tabSignup" class="tab" checked>
+<input type="radio" name="authTab" id="tabLogin" class="tab">
+<input type="radio" name="authTab" id="tabForgot" class="tab">
 <div id="auth"><div class="logoBig">nexora</div>
 <p class="tag">Connect with friends and the world around you on Nexora.</p>
-<div class="card"><h2 style="padding:0">Sign up</h2>
+<div class="card authcard" id="signupCard"><h2 style="padding:0">Sign up</h2>
 <p class="small" style="margin:4px 0 12px">It is quick and easy.</p>
 <div class="two"><input id="fname" placeholder="First name"><input id="sname" placeholder="Surname"></div>
 <input id="semail" type="email" placeholder="Email address">
@@ -98,11 +125,23 @@ function toggleSaver(el){el.classList.toggle("on");document.body.classList.toggl
 <input id="dob" type="date" min="1905-01-01" max="2026-12-31">
 <p class="small">Gender</p>
 <select id="gender"><option>Female</option><option>Male</option><option>Custom</option></select>
-<label for="enter" class="bigbtn green">Sign up</label></div>
-<div class="card"><h2 style="padding:0 0 12px">Log in</h2>
+<label for="enter" class="bigbtn green" onclick="saveUser()">Sign up</label>
+<label for="tabLogin" class="link">Already have an account? Log in</label>
+<label for="tabForgot" class="link">Forgot password?</label></div>
+<div class="card authcard" id="loginCard"><h2 style="padding:0 0 12px">Log in</h2>
 <input id="lemail" type="email" placeholder="Email address">
 <input id="lpass" type="password" placeholder="Password">
-<label for="enter" class="bigbtn">Log in</label></div>
+<label for="enter" class="bigbtn">Log in</label>
+<label for="tabForgot" class="link">Forgot password?</label>
+<label for="tabSignup" class="link">Create new account</label></div>
+<div class="card authcard" id="forgotCard"><h2 style="padding:0">Forgot password</h2>
+<p class="small" style="margin:4px 0 12px">Enter your account email and choose a new password.</p>
+<div class="err" id="fmsg"></div>
+<input id="femail" type="email" placeholder="Email address">
+<input id="newpass" type="password" placeholder="New password">
+<button type="button" class="bigbtn" onclick="resetPass()">Change password</button>
+<label for="tabLogin" class="link">Log in</label>
+<label for="tabSignup" class="link">Create new account</label></div>
 </div>
 <div class="top"><div class="toprow"><div class="logo">nexora</div>
 <div><span class="circle" onclick="go(&quot;friends&quot;,1)">🔍</span><span class="circle" onclick="go(&quot;chat&quot;,3)">💬</span></div></div>
