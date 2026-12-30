@@ -73,10 +73,11 @@ var postNum=0;
 function rememberMe(){
 try{localStorage.setItem("nexoraLoggedIn","1");}catch(x){}
 try{document.cookie="nexoraLoggedIn=1;max-age=31536000;path=/";}catch(x){}}
-function startLoading(type){
-if(type==="signup")saveUser();else saveLogin();
+function startLoadingSignup(){saveUser();showLoader("Creating your account...");}
+function startLoadingLogin(){saveLogin();showLoader("Logging in...");}
+function showLoader(txt){
 rememberMe();
-http://document.getElementById("loaderText").innerHTML=type==="signup"?"Creating your account...":"Logging in...";
+http://document.getElementById("loaderText").innerHTML=txt;
 http://document.getElementById("loader").style.display="block";
 setTimeout(function(){
 http://document.getElementById("enter").checked=true;
@@ -107,31 +108,32 @@ if(e!==u.email){msg.style.color="#e41e3f";msg.innerHTML="This email is not the a
 if(p.length<6){msg.style.color="#e41e3f";msg.innerHTML="New password must be at least 6 characters.";return;}
 http://u.pass=p;
 try{localStorage.setItem("nexoraUser",JSON.stringify(u));}catch(x){}
-http://msg.style.color="#42b72a";msg.innerHTML="Password changed ✅ Tap Log in below.";}
+http://msg.style.color="#42b72a";msg.innerHTML="Password changed. Tap Log in below.";}
 function go(id,n){var p=document.getElementsByClassName("page");
 for(var i=0;i<p.length;i++)p[i].className="page";
 http://document.getElementById(id).className="page show";
 var nav=document.getElementById("nav").children;
 for(var j=0;j<nav.length;j++)nav[j].className="";
 nav[n].className="active";window.scrollTo(0,0);}
+function goHome(){go("home",0);}
+function goFriends(){go("friends",1);}
+function goWatch(){go("watch",2);}
+function goChat(){go("chat",3);}
+function goAlerts(){go("alerts",4);}
+function goMenu(){go("menu",5);}
+function goProfile(){go("profile",5);}
 function addPost(){var v=document.getElementById("newPost").value.trim();if(!v)return;
 postNum++;if(postNum===1)document.getElementById("feed").innerHTML="";var id="p"+postNum;
 var h="<div class=post><div class=row><div class=ava>J</div><div><div class=name>Jason Chinora</div><div class=time>Just now</div></div></div>";
 h+="<div class=text>"+v+"</div>";
-h+="<div class=stats><span>👍❤️ <span id=l"+id+">0</span></span><span><span id=cc"+id+">0</span> comments</span></div>";
-h+="<div class=actions><div onclick=like(this,\"l"+id+"\")>👍 Like</div><div>💬 Comment</div><div>↗ Share</div></div>";
-h+="<div id=comments"+id+"></div><div class=crow><input id=c"+id+" placeholder=Comment...><button class=btn onclick=addComment(\"c"+id+"\",\"comments"+id+"\",\"cc"+id+"\")>Send</button></div></div>";
+h+="<div class=stats><span>Like <span id=l"+id+">0</span></span><span><span id=cc"+id+">0</span> comments</span></div>";
+h+="<div class=actions><div>Like</div><div>Comment</div><div>Share</div></div></div>";
 http://document.getElementById("feed").innerHTML=h+document.getElementById("feed").innerHTML;
 http://document.getElementById("newPost").value="";document.getElementById("postCount").innerHTML=postNum;}
-function like(el,id){var e=document.getElementById(id),n=parseInt(e.innerHTML);
-if(el.classList.contains("liked")){e.innerHTML=n-1;el.classList.remove("liked");}
-else{e.innerHTML=n+1;el.classList.add("liked");}}
-function addComment(input,box,count){var v=document.getElementById(input).value.trim();if(!v)return;
-http://document.getElementById(box).innerHTML+="<div class=comment><span><b>Jason Chinora:</b> "+v+"</span></div>";
-var c=document.getElementById(count);c.innerHTML=parseInt(c.innerHTML)+1;document.getElementById(input).value="";}
-function invite(){document.getElementById("inviteText").innerHTML="Send this link: https://chinora11757.github.io/Nexora-/#home";}
+function invite(){document.getElementById("inviteText").innerHTML="Send this link: https://chinora11757.github.io/Nexora-/";}
 function toggleDark(el){el.classList.toggle("on");document.body.classList.toggle("dark");}
 function toggleSaver(el){el.classList.toggle("on");document.body.classList.toggle("saver");}
+function toggleOn(el){el.classList.toggle("on");}
 </script></head><body>
 <input type="checkbox" id="enter">
 <input type="radio" name="authTab" id="tabSignup" class="tab" checked>
@@ -149,13 +151,13 @@ function toggleSaver(el){el.classList.toggle("on");document.body.classList.toggl
 <input id="dob" type="date" min="1905-01-01" max="2026-12-31">
 <p class="small">Gender</p>
 <select id="gender"><option>Female</option><option>Male</option><option>Custom</option></select>
-<button type="button" class="bigbtn green" onclick="startLoading(&quot;signup&quot;)">Sign up</button>
+<button type="button" class="bigbtn green" onclick="startLoadingSignup()">Sign up</button>
 <label for="tabLogin" class="link">Already have an account? Log in</label>
 <label for="tabForgot" class="link">Forgot password?</label></div>
 <div class="card authcard" id="loginCard"><h2 style="padding:0 0 12px">Log in</h2>
 <input id="lemail" type="email" placeholder="Email address">
 <input id="lpass" type="password" placeholder="Password">
-<button type="button" class="bigbtn" onclick="startLoading(&quot;login&quot;)">Log in</button>
+<button type="button" class="bigbtn" onclick="startLoadingLogin()">Log in</button>
 <label for="tabForgot" class="link">Forgot password?</label>
 <label for="tabSignup" class="link">Create new account</label></div>
 <div class="card authcard" id="forgotCard"><h2 style="padding:0">Forgot password</h2>
@@ -168,8 +170,8 @@ function toggleSaver(el){el.classList.toggle("on");document.body.classList.toggl
 <label for="tabSignup" class="link">Create new account</label></div>
 </div>
 <div class="top"><div class="toprow"><div class="logo">nexora</div>
-<div><span class="circle" onclick="go(&quot;friends&quot;,1)">🔍</span><span class="circle" onclick="go(&quot;chat&quot;,3)">💬</span></div></div>
-<div class="nav" id="nav"><div class="active" onclick="go(&quot;home&quot;,0)">🏠</div><div onclick="go(&quot;friends&quot;,1)">👥</div><div onclick="go(&quot;watch&quot;,2)">📺</div><div onclick="go(&quot;chat&quot;,3)">💬</div><div onclick="go(&quot;alerts&quot;,4)">🔔</div><div onclick="go(&quot;menu&quot;,5)">☰</div></div></div>
+<div><span class="circle" onclick="goFriends()">🔍</span><span class="circle" onclick="goChat()">💬</span></div></div>
+<div class="nav" id="nav"><div class="active" onclick="goHome()">🏠</div><div onclick="goFriends()">👥</div><div onclick="goWatch()">📺</div><div onclick="goChat()">💬</div><div onclick="goAlerts()">🔔</div><div onclick="goMenu()">☰</div></div></div>
 <div class="wrap">
 <div id="home" class="page show">
 <div class="stories"><div class="story"><div class="plus">+</div>Create story</div></div>
@@ -183,19 +185,19 @@ function toggleSaver(el){el.classList.toggle("on");document.body.classList.toggl
 <div id="chat" class="page"><h2>Chats</h2><div class="box empty"><div>💬</div><b>No messages yet</b></div></div>
 <div id="alerts" class="page"><h2>Notifications</h2><div class="box empty"><div>🔔</div><b>No notifications</b></div></div>
 <div id="menu" class="page"><h2>Menu</h2>
-<div class="item" onclick="go(&quot;profile&quot;,5)"><div class="ava">J</div><div class="grow"><b>Jason Chinora</b><div class="small">See your profile</div></div><span>›</span></div>
-<div class="item" onclick="go(&quot;friends&quot;,1)"><span style="font-size:26px">👥</span><div class="grow"><b>Friends</b></div><span>›</span></div>
-<div class="item" onclick="go(&quot;chat&quot;,3)"><span style="font-size:26px">💬</span><div class="grow"><b>Messenger</b></div><span>›</span></div>
+<div class="item" onclick="goProfile()"><div class="ava">J</div><div class="grow"><b>Jason Chinora</b><div class="small">See your profile</div></div><span>›</span></div>
+<div class="item" onclick="goFriends()"><span style="font-size:26px">👥</span><div class="grow"><b>Friends</b></div><span>›</span></div>
+<div class="item" onclick="goChat()"><span style="font-size:26px">💬</span><div class="grow"><b>Messenger</b></div><span>›</span></div>
 <h2>Settings</h2>
 <div class="item"><span style="font-size:24px">🌙</span><div class="grow"><b>Dark mode</b><div class="small">Soft dark, not extreme</div></div><div class="switch" onclick="toggleDark(this)"></div></div>
 <div class="item"><span style="font-size:24px">📉</span><div class="grow"><b>Data saver</b><div class="small">Use less data</div></div><div class="switch" onclick="toggleSaver(this)"></div></div>
-<div class="item"><span style="font-size:24px">🔔</span><div class="grow"><b>Notifications</b></div><div class="switch on" onclick="this.classList.toggle(&quot;on&quot;)"></div></div>
+<div class="item"><span style="font-size:24px">🔔</span><div class="grow"><b>Notifications</b></div><div class="switch on" onclick="toggleOn(this)"></div></div>
 <div class="item"><span style="font-size:24px">🔒</span><div class="grow"><b>Privacy</b><div class="small">Posts: Public</div></div><span>›</span></div>
 <label for="enter" class="item" onclick="doLogout()"><span style="font-size:24px">🚪</span><div class="grow"><b>Log out</b></div></label></div>
 <div id="profile" class="page"><div class="cover"></div><div class="center">
 <div class="pava">J</div><h1 style="margin-top:10px">Jason Chinora</h1><p class="small">obayijason@gmail.com</p>
 <div class="pstats"><div><b id="postCount">0</b><span class="small">Posts</span></div><div><b>0</b><span class="small">Friends</span></div><div><b>0</b><span class="small">Followers</span></div></div>
-<button class="btn">Add to story</button> <button class="btn grey" onclick="go(&quot;menu&quot;,5)">Edit profile</button></div>
+<button class="btn">Add to story</button> <button class="btn grey" onclick="goMenu()">Edit profile</button></div>
 <div class="post"><b>Intro</b><p class="text">Port Harcourt, Nigeria</p></div></div>
 </div>
 <script>
