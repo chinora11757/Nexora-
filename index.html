@@ -2,90 +2,154 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nexora</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif}body{background:#f0f2f5;color:#050505}
-#login{position:fixed;inset:0;background:#f0f2f5;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
-.logoBig{color:#0866ff;font-size:52px;font-weight:800;letter-spacing:-2px}
-.card{background:#fff;width:100%;max-width:400px;padding:20px;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.15);margin-top:16px}
-.card input{width:100%;padding:14px;border:1px solid #ddd;border-radius:8px;font-size:16px;margin-bottom:12px;background:#fff}
-.bigbtn{width:100%;background:#0866ff;color:#fff;border:0;padding:14px;border-radius:8px;font-size:18px;font-weight:bold}
-.green{background:#42b72a;margin-top:14px}
-.top{position:sticky;top:0;background:#fff;z-index:10;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{background:#f0f2f5;color:#050505;transition:.3s}
+http://body.dark{background:#18191a;color:#e4e6eb}
+http://body.dark .top,body.dark .box,body.dark .post,body.dark .stories,body.dark .center,body.dark .item,body.dark .card{background:#242526;color:#e4e6eb}
+http://body.dark input{background:#3a3b3c;color:#e4e6eb;border-color:#3a3b3c}
+http://body.dark .time,body.dark .stats,body.dark .actions div{color:#b0b3b8}
+http://body.dark .comment span{background:#3a3b3c}
+http://body.dark #auth{background:#18191a}
+http://body.saver .pic{height:90px;font-size:22px;filter:grayscale(.6)}
+http://body.saver .story{height:110px}
+#auth{position:fixed;inset:0;background:linear-gradient(180deg,#e7f0fe,#f0f2f5);z-index:50;overflow:auto;padding:36px 20px}
+.logoBig{color:#0866ff;font-size:54px;font-weight:800;letter-spacing:-2px;text-align:center}
+.tag{text-align:center;color:#65676b;margin:4px 0 20px}
+.card{background:#fff;max-width:420px;margin:auto;padding:22px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.15)}
+.card h2{margin-bottom:14px}.card input{width:100%;padding:14px;border:1px solid #ccd0d5;border-radius:9px;font-size:16px;margin-bottom:12px;background:#fff}
+.bigbtn{width:100%;background:#0866ff;color:#fff;border:0;padding:14px;border-radius:9px;font-size:18px;font-weight:bold}
+.green{background:#42b72a}.link{color:#0866ff;text-align:center;margin-top:16px;font-weight:600}
+.err{color:#e41e3f;font-size:14px;margin-bottom:10px;min-height:18px}
+.top{position:sticky;top:0;background:#fff;z-index:10;box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .toprow{display:flex;justify-content:space-between;align-items:center;padding:8px 14px 4px}
 .logo{color:#0866ff;font-size:32px;font-weight:800;letter-spacing:-1px}
-.circle{width:40px;height:40px;border-radius:50%;background:#e4e6eb;display:inline-flex;align-items:center;justify-content:center;font-size:19px;margin-left:8px}
+.circle{width:40px;height:40px;border-radius:50%;background:#e4e6eb;color:#050505;display:inline-flex;align-items:center;justify-content:center;font-size:19px;margin-left:8px}
 .nav{display:flex}.nav div{flex:1;text-align:center;padding:9px 0 7px;font-size:25px;color:#65676b;border-bottom:3px solid transparent}
 .nav .active{color:#0866ff;border-bottom-color:#0866ff}
-.wrap{max-width:600px;margin:auto}.box,.post{background:#fff;margin-top:8px;padding:12px 14px}
+.wrap{max-width:600px;margin:auto}.box,.post{background:#fff;margin-top:8px;padding:12px 14px;border-radius:10px}
 .stories{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#fff;margin-top:8px}
-.story{min-width:105px;height:180px;border-radius:12px;color:#fff;font-weight:bold;display:flex;align-items:flex-end;padding:10px;position:relative}
+.story{min-width:105px;height:180px;border-radius:12px;color:#fff;font-weight:bold;display:flex;align-items:flex-end;padding:10px;position:relative;background:linear-gradient(#42b883,#0866ff)}
 .sava{position:absolute;top:8px;left:8px;width:38px;height:38px;border-radius:50%;border:4px solid #0866ff;background:#fff;color:#0866ff;display:flex;align-items:center;justify-content:center}
-.row{display:flex;gap:10px;align-items:center}.ava{width:42px;height:42px;border-radius:50%;background:#0866ff;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;flex-shrink:0}
-input{flex:1;padding:11px 14px;border:0;border-radius:25px;background:#f0f2f5;font-size:16px;outline:none}
+.row{display:flex;gap:10px;align-items:center}.ava{width:46px;height:46px;border-radius:50%;background:#0866ff;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;flex-shrink:0;font-size:18px}
+input{flex:1;padding:11px 14px;border:0;border-radius:25px;background:#f0f2f5;font-size:16px;outline:none;width:100%}
 .name{font-weight:700}.time{color:#65676b;font-size:13px}.text{margin:10px 0;line-height:1.45}
-.pic{height:260px;margin:0 -14px;background:linear-gradient(135deg,#0866ff,#7b2ff7);display:flex;align-items:center;justify-content:center;color:#fff;font-size:36px;font-weight:800;text-align:center}
+.pic{height:240px;background:linear-gradient(135deg,#0866ff,#7b2ff7);display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;font-weight:800;border-radius:10px}
 .stats{display:flex;justify-content:space-between;color:#65676b;font-size:14px;padding:10px 0}
-.actions{display:flex;border-top:1px solid #e4e6eb;border-bottom:1px solid #e4e6eb}
+.actions{display:flex;border-top:1px solid #8883;border-bottom:1px solid #8883}
 .actions div{flex:1;text-align:center;padding:9px;color:#65676b;font-weight:600}
 .liked{color:#0866ff!important}.comment{margin-top:9px}.comment span{background:#f0f2f5;padding:7px 11px;border-radius:16px;display:inline-block}
 .crow{display:flex;gap:8px;margin-top:10px}.crow button{background:#0866ff;color:#fff;border:0;padding:0 16px;border-radius:20px;font-weight:bold}
-.page{display:none}.show{display:block}
-.chatlist div{background:#fff;padding:14px;display:flex;gap:12px;align-items:center;border-bottom:1px solid #eee}
-.msgs{padding:14px;height:55vh;overflow:auto}.msg{background:#e4e6eb;padding:10px 14px;border-radius:18px;margin:8px 0;max-width:75%;width:fit-content}
-.me{background:#0866ff;color:#fff;margin-left:auto}
-.cover{height:180px;background:linear-gradient(135deg,#0866ff,#7b2ff7)}
-.pava{width:130px;height:130px;border-radius:50%;background:#0866ff;color:#fff;font-size:55px;font-weight:bold;display:flex;align-items:center;justify-content:center;border:5px solid #fff;margin:-65px auto 0;position:relative}
-.center{text-align:center;background:#fff;padding-bottom:18px}.center h1{margin-top:8px}
-.pbtn{background:#0866ff;color:#fff;border:0;padding:10px 22px;border-radius:8px;font-weight:bold;margin:12px 4px 0}
-.grey{background:#e4e6eb;color:#050505}
+.page{display:none;padding-bottom:30px}.show{display:block}
+.item{background:#fff;padding:14px;display:flex;gap:12px;align-items:center;margin-top:8px;border-radius:10px}
+.grow{flex:1}.small{color:#888;font-size:13px}.empty{text-align:center;padding:44px 20px;color:#888}
+.empty div{font-size:52px;margin-bottom:10px}
+.btn{background:#0866ff;color:#fff;border:0;padding:9px 14px;border-radius:8px;font-weight:bold}
+.btn.grey{background:#e4e6eb;color:#050505}
+.cover{height:190px;background:linear-gradient(135deg,#0866ff,#7b2ff7,#f02849)}
+.center{text-align:center;background:#fff;padding:0 16px 18px}
+.pava{width:138px;height:138px;border-radius:50%;background:linear-gradient(135deg,#0866ff,#7b2ff7);color:#fff;font-size:58px;font-weight:bold;display:flex;align-items:center;justify-content:center;border:5px solid #fff;margin:-69px auto 0;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.pstats{display:flex;justify-content:space-around;margin:16px 0}.pstats b{font-size:18px;display:block}
+.switch{width:52px;height:30px;background:#ccc;border-radius:20px;position:relative;flex-shrink:0}
+.switch:after{content:"";width:24px;height:24px;background:#fff;border-radius:50%;position:absolute;top:3px;left:3px;transition:.25s}
+.switch.on{background:#0866ff}.switch.on:after{left:25px}
+h2{padding:16px 14px 4px}
 </style></head><body>
-<div id="login"><div class="logoBig">nexora</div>
-<div class="card"><input id="lname" placeholder="Your name"><input type="password" placeholder="Password">
-<button class="bigbtn" onclick="doLogin()">Log in</button>
-<button class="bigbtn green" onclick="doLogin()">Create new account</button></div></div>
-<div class="top"><div class="toprow"><div class="logo">nexora</div><div><span class="circle">🔍</span><span class="circle" onclick="go('chat',3)">💬</span></div></div>
-<div class="nav" id="nav"><div class="active" onclick="go('home',0)">🏠</div><div onclick="go('chat',1)">👥</div><div onclick="go('chat',2)">📺</div><div onclick="go('chat',3)">💬</div><div onclick="alert('No new notifications')">🔔</div><div onclick="go('profile',5)">☰</div></div></div>
+
+<div id="auth"><div class="logoBig">nexora</div><p class="tag">Connect with real people.</p>
+<div class="card" id="signupBox"><h2>Create account</h2><div class="err" id="serr"></div>
+<input id="sname" placeholder="Full name"><input id="semail" type="email" placeholder="Email address">
+<input id="spass" type="password" placeholder="Password (6+ characters)">
+<button class="bigbtn green" onclick="signUp()">Sign up</button>
+<p class="link" onclick="showLogin()">Already have an account? Log in</p></div>
+<div class="card" id="loginBox" style="display:none"><h2>Log in</h2><div class="err" id="lerr"></div>
+<input id="lemail" type="email" placeholder="Email address"><input id="lpass" type="password" placeholder="Password">
+<button class="bigbtn" onclick="logIn()">Log in</button>
+<p class="link" onclick="showSignup()">Create new account</p></div></div>
+
+<div class="top"><div class="toprow"><div class="logo">nexora</div>
+<div><span class="circle" onclick="go('friends',1)">🔍</span><span class="circle" onclick="go('chat',3)">💬</span></div></div>
+<div class="nav" id="nav"><div class="active" onclick="go('home',0)">🏠</div><div onclick="go('friends',1)">👥</div>
+<div onclick="go('home',2)">📺</div><div onclick="go('chat',3)">💬</div>
+<div onclick="go('menu',4)">🔔</div><div onclick="go('menu',5)">☰</div></div></div>
+
 <div class="wrap">
 <div id="home" class="page show">
-<div class="stories">
-<div class="story" style="background:linear-gradient(#42b883,#0866ff)"><div class="sava">+</div>Create story</div>
-<div class="story" style="background:linear-gradient(#f02849,#f5533d)"><div class="sava">N</div>Nexora</div>
-<div class="story" style="background:linear-gradient(#7b2ff7,#f107a3)"><div class="sava">G</div>Glo Ria</div>
-<div class="story" style="background:linear-gradient(#f5a623,#f02849)"><div class="sava">T</div>Team</div>
+<div class="stories"><div class="story"><div class="sava">+</div>Create story</div></div>
+<div class="box"><div class="row"><div class="ava myava">?</div><input id="newPost" placeholder="What's on your mind?"></div>
+<div style="text-align:right;margin-top:10px"><button class="btn" onclick="addPost()">Post</button></div></div>
+<div id="feed"><div class="box empty"><div>📰</div><b>No posts yet</b><p>Be the first to post on Nexora.</p></div></div>
 </div>
-<div class="box"><div class="row"><div class="ava myava">G</div><input id="newPost" placeholder="What's on your mind?"></div>
-<div style="text-align:right;margin-top:10px"><button class="pbtn" onclick="addPost()">Post</button></div><div id="myPost"></div></div>
-<div class="post"><div class="row"><div class="ava">N</div><div><div class="name">Nexora</div><div class="time">2 hrs · 🌍</div></div></div>
-<div class="text">Welcome to Nexora 🎉 Now you fit comment and share!</div><div class="pic">NEXORA</div>
-<div class="stats"><span>👍❤️ <span id="l1">128</span></span><span><span id="cc1">1</span> comments · <span id="sh1">9</span> shares</span></div>
-<div class="actions"><div onclick="like(this,'l1')">👍 Like</div><div onclick="focusC('c1')">💬 Comment</div><div onclick="share('sh1')">↗ Share</div></div>
-<div id="comments1"><div class="comment"><span><b>Friend:</b> Nice one! 🔥</span></div></div>
-<div class="crow"><input id="c1" placeholder="Write a comment..."><button onclick="addComment('c1','comments1','cc1')">Send</button></div></div>
-<div class="post"><div class="row"><div class="ava" style="background:#f02849">G</div><div><div class="name">Glo Ria</div><div class="time">5 hrs · 🌍</div></div></div>
-<div class="text">My first post on Nexora 😍</div><div class="pic" style="background:linear-gradient(135deg,#f02849,#f5533d)">Hello World</div>
-<div class="stats"><span>👍❤️ <span id="l2">56</span></span><span><span id="cc2">1</span> comments · <span id="sh2">2</span> shares</span></div>
-<div class="actions"><div onclick="like(this,'l2')">👍 Like</div><div onclick="focusC('c2')">💬 Comment</div><div onclick="share('sh2')">↗ Share</div></div>
-<div id="comments2"><div class="comment"><span><b>Friend:</b> Beautiful!</span></div></div>
-<div class="crow"><input id="c2" placeholder="Write a comment..."><button onclick="addComment('c2','comments2','cc2')">Send</button></div></div>
+
+<div id="friends" class="page"><h2>Friends</h2>
+<div class="box"><input placeholder="🔍 Search people"></div>
+<div class="box empty"><div>👥</div><b>No people yet</b><p>Only real people who sign up will appear here.</p>
+<br><button class="btn" onclick="invite()">Invite friends</button></div></div>
+
+<div id="chat" class="page"><h2>Chats</h2>
+<div class="box empty"><div>💬</div><b>No messages yet</b><p>When real people join and message you, chats will appear here.</p></div></div>
+
+<div id="menu" class="page"><h2>Menu</h2>
+<div class="item" onclick="go('profile',5)"><div class="ava myava">?</div><div class="grow"><b class="myname">My account</b><div class="small">See your profile</div></div><span>›</span></div>
+<div class="item" onclick="go('friends',1)"><span style="font-size:26px">👥</span><div class="grow"><b>Friends</b></div><span>›</span></div>
+<div class="item" onclick="go('chat',3)"><span style="font-size:26px">💬</span><div class="grow"><b>Messenger</b></div><span>›</span></div>
+<h2>Settings</h2>
+<div class="item"><span style="font-size:24px">🌙</span><div class="grow"><b>Dark mode</b><div class="small">Soft dark, easy for eyes</div></div><div class="switch" id="swDark" onclick="toggleDark(this)"></div></div>
+<div class="item"><span style="font-size:24px">📉</span><div class="grow"><b>Data saver</b><div class="small">Smaller pictures, less data</div></div><div class="switch" id="swSaver" onclick="toggleSaver(this)"></div></div>
+<div class="item"><span style="font-size:24px">🔔</span><div class="grow"><b>Notifications</b></div><div class="switch on" onclick="this.classList.toggle('on')"></div></div>
+<div class="item"><span style="font-size:24px">🔒</span><div class="grow"><b>Privacy</b><div class="small">Posts: Public 🌍</div></div><span>›</span></div>
+<div class="item" onclick="logOut()"><span style="font-size:24px">🚪</span><div class="grow"><b>Log out</b></div></div></div>
+
+<div id="profile" class="page"><div class="cover"></div><div class="center">
+<div class="pava myava">?</div><h1 class="myname" style="margin-top:10px">My account</h1>
+<p class="small" id="myemail"></p>
+<div class="pstats"><div><b id="postCount">0</b><span class="small">Posts</span></div>
+<div><b>0</b><span class="small">Friends</span></div><div><b>0</b><span class="small">Followers</span></div></div>
+<button class="btn">➕ Add to story</button> <button class="btn grey" onclick="go('menu',5)">⚙️ Settings</button></div>
+<div class="post"><b>Intro</b><p class="text">📍 Port Harcourt, Nigeria</p></div></div>
 </div>
-<div id="chat" class="page"><div class="chatlist">
-<div onclick="openChat('Nexora')"><div class="ava">N</div><div><b>Nexora</b><br><small>Welcome to Nexora!</small></div></div>
-<div onclick="openChat('Glo Ria')"><div class="ava" style="background:#f02849">G</div><div><b>Glo Ria</b><br><small>Active now</small></div></div>
-</div><div class="box"><b id="chatName">Nexora</b><div class="msgs" id="msgs"><div class="msg">Hello 👋</div></div>
-<div class="crow"><input id="chatInput" placeholder="Aa"><button onclick="sendMsg()">Send</button></div></div></div>
-<div id="profile" class="page"><div class="cover"></div><div class="center"><div class="pava myava">G</div>
-<h1 id="pname">Glo Ria</h1><p style="color:#65676b">1.2K friends · Port Harcourt</p>
-<button class="pbtn">➕ Add to story</button><button class="pbtn grey">✏️ Edit profile</button></div>
-<div class="post"><b>Intro</b><p class="text">💼 Founder of Nexora<br>📍 Port Harcourt, Nigeria<br>❤️ Building something big</p></div></div>
-</div>
+
 <script>
-var myName="Glo Ria";
-function doLogin(){var v=document.getElementById("lname").value;if(v)myName=v;document.getElementById("pname").innerHTML=myName;var a=document.getElementsByClassName("myava");for(var i=0;i<a.length;i++)a[i].innerHTML=myName.charAt(0).toUpperCase();document.getElementById("login").style.display="none";}
-function go(id,n){var p=document.getElementsByClassName("page");for(var i=0;i<p.length;i++)p[i].className="page";document.getElementById(id).className="page show";var nav=document.getElementById("nav").children;for(var j=0;j<nav.length;j++)nav[j].className="";nav[n].className="active";window.scrollTo(0,0);}
-function like(el,id){var e=document.getElementById(id);e.innerHTML=parseInt(e.innerHTML)+1;el.className="liked";}
-function focusC(id){document.getElementById(id).focus();}
-function addComment(input,box,count){var v=document.getElementById(input).value;if(!v)return;document.getElementById(box).innerHTML+='<div class="comment"><span><b>'+myName+':</b> '+v+'</span></div>';var c=document.getElementById(count);c.innerHTML=parseInt(c.innerHTML)+1;document.getElementById(input).value="";}
-function share(id){var e=document.getElementById(id);e.innerHTML=parseInt(e.innerHTML)+1;alert("Post shared to your timeline ✅");}
-function addPost(){var v=document.getElementById("newPost").value;if(v){document.getElementById("myPost").innerHTML='<div class="text" style="border-top:1px solid #eee;padding-top:12px"><b>'+myName+':</b> '+v+'</div>';document.getElementById("newPost").value="";}}
-function openChat(n){document.getElementById("chatName").innerHTML=n;}
-function sendMsg(){var v=document.getElementById("chatInput").value;if(!v)return;document.getElementById("msgs").innerHTML+='<div class="msg me">'+v+'</div>';document.getElementById("chatInput").value="";setTimeout(function(){document.getElementById("msgs").innerHTML+='<div class="msg">Okay 😊</div>';},700);}
+var myName="",postNum=0;
+function showLogin(){document.getElementById("signupBox").style.display="none";document.getElementById("loginBox").style.display="block";}
+function showSignup(){document.getElementById("loginBox").style.display="none";document.getElementById("signupBox").style.display="block";}
+function signUp(){var n=document.getElementById("sname").value.trim(),e=document.getElementById("semail").value.trim(),p=document.getElementById("spass").value;
+var err=document.getElementById("serr");
+if(n.length<2){err.innerHTML="Enter your full name.";return;}
+if(e.indexOf("@")<1||e.indexOf(".")<0){err.innerHTML="Enter a correct email address.";return;}
+if(p.length<6){err.innerHTML="Password must be 6+ characters.";return;}
+http://localStorage.setItem("nexoraUser",JSON.stringify({name:n,email:e,pass:p}));
+enter(n,e);alert("Account created ✅ Welcome to Nexora, "+n);}
+function logIn(){var e=document.getElementById("lemail").value.trim(),p=document.getElementById("lpass").value;
+var u=JSON.parse(localStorage.getItem("nexoraUser")||"null");
+if(!u){document.getElementById("lerr").innerHTML="No account yet. Create account first.";return;}
+if(e!==u.email||p!==u.pass){document.getElementById("lerr").innerHTML="Wrong email or password.";return;}
+enter(u.name,u.email);}
+function enter(n,e){myName=n;document.getElementById("auth").style.display="none";
+var a=document.getElementsByClassName("myava");for(var i=0;i<a.length;i++)a[i].innerHTML=n.charAt(0).toUpperCase();
+var m=document.getElementsByClassName("myname");for(var j=0;j<m.length;j++)m[j].innerHTML=n;
+http://document.getElementById("myemail").innerHTML=e;}
+function logOut(){document.getElementById("auth").style.display="block";showLogin();}
+function go(id,n){var p=document.getElementsByClassName("page");for(var i=0;i<p.length;i++)p[i].className="page";
+http://document.getElementById(id).className="page show";var nav=document.getElementById("nav").children;
+for(var j=0;j<nav.length;j++)nav[j].className="";nav[n].className="active";window.scrollTo(0,0);}
+function addPost(){var v=document.getElementById("newPost").value.trim();if(!v)return;postNum++;
+if(postNum==1)document.getElementById("feed").innerHTML="";
+var id="p"+postNum;
+http://document.getElementById("feed").innerHTML='<div class="post"><div class="row"><div class="ava">'+myName.charAt(0).toUpperCase()+'</div><div><div class="name">'+myName+'</div><div class="time">Just now · 🌍</div></div></div><div class="text">'+v+'</div><div class="stats"><span>👍❤️ <span id="l'+id+'">0</span></span><span><span id="cc'+id+'">0</span> comments · <span id="sh'+id+'">0</span> shares</span></div><div class="actions"><div onclick="like(this,\'l'+id+'\')">👍 Like</div><div onclick="document.getElementById(\'c'+id+'\').focus()">💬 Comment</div><div onclick="share(\'sh'+id+'\')">↗ Share</div></div><div id="comments'+id+'"></div><div class="crow"><input id="c'+id+'" placeholder="Write a comment..."><button onclick="addComment(\'c'+id+'\',\'comments'+id+'\',\'cc'+id+'\')">Send</button></div></div>'+document.getElementById("feed").innerHTML;
+http://document.getElementById("newPost").value="";document.getElementById("postCount").innerHTML=postNum;}
+function like(el,id){var e=document.getElementById(id),n=parseInt(e.innerHTML);
+if(el.classList.contains("liked")){e.innerHTML=n-1;el.classList.remove("liked");}
+else{e.innerHTML=n+1;el.classList.add("liked");}}
+function addComment(input,box,count){var v=document.getElementById(input).value.trim();if(!v)return;
+http://document.getElementById(box).innerHTML+='<div class="comment"><span><b>'+myName+':</b> '+v+'</span></div>';
+var c=document.getElementById(count);c.innerHTML=parseInt(c.innerHTML)+1;document.getElementById(input).value="";}
+function share(id){var e=document.getElementById(id);e.innerHTML=parseInt(e.innerHTML)+1;alert("Post shared ✅");}
+function invite(){var link="https://chinora11757.github.io/Nexora-/";
+if(navigator.share){navigator.share({title:"Nexora",text:"Join me on Nexora",url:link});}
+else{alert("Copy and send this link:\n"+link);}}
+function toggleDark(el){el.classList.toggle("on");document.body.classList.toggle("dark");localStorage.setItem("dark",document.body.classList.contains("dark"));}
+function toggleSaver(el){el.classList.toggle("on");document.body.classList.toggle("saver");localStorage.setItem("saver",document.body.classList.contains("saver"));}
+if(localStorage.getItem("dark")=="true"){document.body.classList.add("dark");document.getElementById("swDark").classList.add("on");}
+if(localStorage.getItem("saver")=="true"){document.body.classList.add("saver");document.getElementById("swSaver").classList.add("on");}
+if(localStorage.getItem("nexoraUser"))showLogin();
 </script></body></html>
