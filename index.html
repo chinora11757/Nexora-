@@ -70,15 +70,18 @@ h2{padding:16px 14px 4px}
 </style>
 <script>
 var postNum=0;
-http://window.onload=function(){
-try{if(localStorage.getItem("nexoraLoggedIn")==="1"){document.getElementById("enter").checked=true;}}catch(x){}};
+function rememberMe(){
+try{localStorage.setItem("nexoraLoggedIn","1");}catch(x){}
+try{document.cookie="nexoraLoggedIn=1;max-age=31536000;path=/";}catch(x){}}
 function startLoading(type){
 if(type==="signup")saveUser();else saveLogin();
+rememberMe();
 http://document.getElementById("loaderText").innerHTML=type==="signup"?"Creating your account...":"Logging in...";
 http://document.getElementById("loader").style.display="block";
 setTimeout(function(){
 http://document.getElementById("enter").checked=true;
 http://document.getElementById("loader").style.display="none";
+http://location.hash="home";
 http://window.scrollTo(0,0);
 },1800);}
 function saveUser(){
@@ -86,10 +89,13 @@ try{
 var n=document.getElementById("fname").value+" "+document.getElementById("sname").value;
 var u={name:n,email:document.getElementById("semail").value.trim(),pass:document.getElementById("spass").value,dob:document.getElementById("dob").value};
 http://localStorage.setItem("nexoraUser",JSON.stringify(u));
-http://localStorage.setItem("nexoraLoggedIn","1");
-}catch(x){}}
-function saveLogin(){try{localStorage.setItem("nexoraLoggedIn","1");}catch(x){}}
-function doLogout(){try{localStorage.removeItem("nexoraLoggedIn");}catch(x){}}
+}catch(x){}
+rememberMe();}
+function saveLogin(){rememberMe();}
+function doLogout(){
+try{localStorage.removeItem("nexoraLoggedIn");}catch(x){}
+try{document.cookie="nexoraLoggedIn=;max-age=0;path=/";}catch(x){}
+try{history.replaceState(null,"",location.pathname+location.search);}catch(x){}}
 function resetPass(){
 var e=document.getElementById("femail").value.trim();
 var p=document.getElementById("newpass").value;
@@ -123,7 +129,7 @@ else{e.innerHTML=n+1;el.classList.add("liked");}}
 function addComment(input,box,count){var v=document.getElementById(input).value.trim();if(!v)return;
 http://document.getElementById(box).innerHTML+="<div class=comment><span><b>Jason Chinora:</b> "+v+"</span></div>";
 var c=document.getElementById(count);c.innerHTML=parseInt(c.innerHTML)+1;document.getElementById(input).value="";}
-function invite(){document.getElementById("inviteText").innerHTML="Send this link: https://chinora11757.github.io/Nexora-/";}
+function invite(){document.getElementById("inviteText").innerHTML="Send this link: https://chinora11757.github.io/Nexora-/#home";}
 function toggleDark(el){el.classList.toggle("on");document.body.classList.toggle("dark");}
 function toggleSaver(el){el.classList.toggle("on");document.body.classList.toggle("saver");}
 </script></head><body>
@@ -191,4 +197,14 @@ function toggleSaver(el){el.classList.toggle("on");document.body.classList.toggl
 <div class="pstats"><div><b id="postCount">0</b><span class="small">Posts</span></div><div><b>0</b><span class="small">Friends</span></div><div><b>0</b><span class="small">Followers</span></div></div>
 <button class="btn">Add to story</button> <button class="btn grey" onclick="go(&quot;menu&quot;,5)">Edit profile</button></div>
 <div class="post"><b>Intro</b><p class="text">Port Harcourt, Nigeria</p></div></div>
-</div></body></html>
+</div>
+<script>
+(function(){
+var ok=false;
+try{if(localStorage.getItem("nexoraLoggedIn")==="1")ok=true;}catch(x){}
+try{if(document.cookie.indexOf("nexoraLoggedIn=1")>-1)ok=true;}catch(x){}
+if(location.hash==="#home")ok=true;
+if(ok)document.getElementById("enter").checked=true;
+})();
+</script>
+</body></html>
