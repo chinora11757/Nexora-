@@ -7,7 +7,7 @@ body{background:#f0f2f5;color:#050505}
 http://body.dark{background:#18191a;color:#e4e6eb}
 http://body.dark .top,body.dark .box,body.dark .post,body.dark .item,body.dark .card,body.dark .center{background:#242526;color:#e4e6eb}
 http://body.dark input,body.dark select{background:#3a3b3c;color:#e4e6eb;border-color:#4e4f50}
-http://body.dark #auth{background:#18191a}
+http://body.dark #auth,body.dark #loader{background:#18191a}
 http://body.saver .story{height:105px}
 #enter,.tab{display:none}
 #enter:checked~#auth{display:none}
@@ -16,6 +16,9 @@ http://body.saver .story{height:105px}
 #tabLogin:checked~#auth #loginCard{display:block}
 #tabForgot:checked~#auth #forgotCard{display:block}
 #auth{position:fixed;inset:0;background:#f0f2f5;z-index:99;overflow:auto;padding:24px 16px;text-align:center}
+#loader{display:none;position:fixed;inset:0;background:#f0f2f5;z-index:100;text-align:center;padding-top:38vh}
+.spin{width:58px;height:58px;border:6px solid #dbeafe;border-top-color:#0866ff;border-radius:50%;margin:0 auto 18px;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 .logoBig{color:#0866ff;font-size:56px;font-weight:800;letter-spacing:-3px}
 .tag{font-size:19px;margin-bottom:18px}
 .card{background:#fff;max-width:400px;margin:0 auto 16px;padding:18px;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.18);text-align:left}
@@ -67,12 +70,26 @@ h2{padding:16px 14px 4px}
 </style>
 <script>
 var postNum=0;
+http://window.onload=function(){
+try{if(localStorage.getItem("nexoraLoggedIn")==="1"){document.getElementById("enter").checked=true;}}catch(x){}};
+function startLoading(type){
+if(type==="signup")saveUser();else saveLogin();
+http://document.getElementById("loaderText").innerHTML=type==="signup"?"Creating your account...":"Logging in...";
+http://document.getElementById("loader").style.display="block";
+setTimeout(function(){
+http://document.getElementById("enter").checked=true;
+http://document.getElementById("loader").style.display="none";
+http://window.scrollTo(0,0);
+},1800);}
 function saveUser(){
 try{
 var n=document.getElementById("fname").value+" "+document.getElementById("sname").value;
 var u={name:n,email:document.getElementById("semail").value.trim(),pass:document.getElementById("spass").value,dob:document.getElementById("dob").value};
 http://localStorage.setItem("nexoraUser",JSON.stringify(u));
+http://localStorage.setItem("nexoraLoggedIn","1");
 }catch(x){}}
+function saveLogin(){try{localStorage.setItem("nexoraLoggedIn","1");}catch(x){}}
+function doLogout(){try{localStorage.removeItem("nexoraLoggedIn");}catch(x){}}
 function resetPass(){
 var e=document.getElementById("femail").value.trim();
 var p=document.getElementById("newpass").value;
@@ -114,6 +131,7 @@ function toggleSaver(el){el.classList.toggle("on");document.body.classList.toggl
 <input type="radio" name="authTab" id="tabSignup" class="tab" checked>
 <input type="radio" name="authTab" id="tabLogin" class="tab">
 <input type="radio" name="authTab" id="tabForgot" class="tab">
+<div id="loader"><div class="logoBig">nexora</div><div class="spin"></div><p id="loaderText">Loading...</p></div>
 <div id="auth"><div class="logoBig">nexora</div>
 <p class="tag">Connect with friends and the world around you on Nexora.</p>
 <div class="card authcard" id="signupCard"><h2 style="padding:0">Sign up</h2>
@@ -125,13 +143,13 @@ function toggleSaver(el){el.classList.toggle("on");document.body.classList.toggl
 <input id="dob" type="date" min="1905-01-01" max="2026-12-31">
 <p class="small">Gender</p>
 <select id="gender"><option>Female</option><option>Male</option><option>Custom</option></select>
-<label for="enter" class="bigbtn green" onclick="saveUser()">Sign up</label>
+<button type="button" class="bigbtn green" onclick="startLoading(&quot;signup&quot;)">Sign up</button>
 <label for="tabLogin" class="link">Already have an account? Log in</label>
 <label for="tabForgot" class="link">Forgot password?</label></div>
 <div class="card authcard" id="loginCard"><h2 style="padding:0 0 12px">Log in</h2>
 <input id="lemail" type="email" placeholder="Email address">
 <input id="lpass" type="password" placeholder="Password">
-<label for="enter" class="bigbtn">Log in</label>
+<button type="button" class="bigbtn" onclick="startLoading(&quot;login&quot;)">Log in</button>
 <label for="tabForgot" class="link">Forgot password?</label>
 <label for="tabSignup" class="link">Create new account</label></div>
 <div class="card authcard" id="forgotCard"><h2 style="padding:0">Forgot password</h2>
@@ -167,7 +185,7 @@ function toggleSaver(el){el.classList.toggle("on");document.body.classList.toggl
 <div class="item"><span style="font-size:24px">📉</span><div class="grow"><b>Data saver</b><div class="small">Use less data</div></div><div class="switch" onclick="toggleSaver(this)"></div></div>
 <div class="item"><span style="font-size:24px">🔔</span><div class="grow"><b>Notifications</b></div><div class="switch on" onclick="this.classList.toggle(&quot;on&quot;)"></div></div>
 <div class="item"><span style="font-size:24px">🔒</span><div class="grow"><b>Privacy</b><div class="small">Posts: Public</div></div><span>›</span></div>
-<label for="enter" class="item"><span style="font-size:24px">🚪</span><div class="grow"><b>Log out</b></div></label></div>
+<label for="enter" class="item" onclick="doLogout()"><span style="font-size:24px">🚪</span><div class="grow"><b>Log out</b></div></label></div>
 <div id="profile" class="page"><div class="cover"></div><div class="center">
 <div class="pava">J</div><h1 style="margin-top:10px">Jason Chinora</h1><p class="small">obayijason@gmail.com</p>
 <div class="pstats"><div><b id="postCount">0</b><span class="small">Posts</span></div><div><b>0</b><span class="small">Friends</span></div><div><b>0</b><span class="small">Followers</span></div></div>
