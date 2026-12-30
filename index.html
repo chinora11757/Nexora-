@@ -71,12 +71,13 @@ if(f.length<2){err.innerHTML="Enter your first name.";return;}
 if(e.indexOf("@")<1){err.innerHTML="Enter a correct email address.";return;}
 if(p.length<6){err.innerHTML="Password must be at least 6 characters.";return;}
 if(!dob){err.innerHTML="Select your date of birth.";return;}
-http://localStorage.setItem("nexoraUser",JSON.stringify({name:n,email:e,pass:p,dob:dob}));
-enter(n,e);alert("Welcome to Nexora, "+n);}
+try{localStorage.setItem("nexoraUser",JSON.stringify({name:n,email:e,pass:p,dob:dob}));}catch(x){}
+enter(n,e);}
 function logIn(){
 var e=document.getElementById("lemail").value.trim();
 var p=document.getElementById("lpass").value;
-var u=JSON.parse(localStorage.getItem("nexoraUser")||"null");
+var u=null;
+try{u=JSON.parse(localStorage.getItem("nexoraUser")||"null");}catch(x){}
 if(!u){document.getElementById("lerr").innerHTML="No account yet. Sign up above.";return;}
 if(e!==u.email||p!==u.pass){document.getElementById("lerr").innerHTML="Wrong email or password.";return;}
 enter(u.name,u.email);}
@@ -96,7 +97,7 @@ postNum++;if(postNum===1)document.getElementById("feed").innerHTML="";var id="p"
 var h="<div class=post><div class=row><div class=ava>"+myName.charAt(0).toUpperCase()+"</div><div><div class=name>"+myName+"</div><div class=time>Just now</div></div></div>";
 h+="<div class=text>"+v+"</div>";
 h+="<div class=stats><span>👍❤️ <span id=l"+id+">0</span></span><span><span id=cc"+id+">0</span> comments</span></div>";
-h+="<div class=actions><div onclick=like(this,\"l"+id+"\")>👍 Like</div><div>💬 Comment</div><div onclick=alert(\"Shared\")>↗ Share</div></div>";
+h+="<div class=actions><div onclick=like(this,\"l"+id+"\")>👍 Like</div><div>💬 Comment</div><div>↗ Share</div></div>";
 h+="<div id=comments"+id+"></div><div class=crow><input id=c"+id+" placeholder=Comment...><button class=btn onclick=addComment(\"c"+id+"\",\"comments"+id+"\",\"cc"+id+"\")>Send</button></div></div>";
 http://document.getElementById("feed").innerHTML=h+document.getElementById("feed").innerHTML;
 http://document.getElementById("newPost").value="";document.getElementById("postCount").innerHTML=postNum;}
@@ -106,7 +107,7 @@ else{e.innerHTML=n+1;el.classList.add("liked");}}
 function addComment(input,box,count){var v=document.getElementById(input).value.trim();if(!v)return;
 http://document.getElementById(box).innerHTML+="<div class=comment><span><b>"+myName+":</b> "+v+"</span></div>";
 var c=document.getElementById(count);c.innerHTML=parseInt(c.innerHTML)+1;document.getElementById(input).value="";}
-function invite(){alert("Send this link to your friends: https://chinora11757.github.io/Nexora-/");}
+function invite(){document.getElementById("inviteText").innerHTML="Send this link: https://chinora11757.github.io/Nexora-/";}
 function toggleDark(el){el.classList.toggle("on");document.body.classList.toggle("dark");}
 function toggleSaver(el){el.classList.toggle("on");document.body.classList.toggle("saver");}
 </script></head><body>
@@ -140,7 +141,7 @@ function toggleSaver(el){el.classList.toggle("on");document.body.classList.toggl
 <div style="text-align:right;margin-top:10px"><button class="btn" onclick="addPost()">Post</button></div></div>
 <div id="feed"><div class="box empty"><div>📰</div><b>No posts yet</b><p>Posts from real people will show here.</p></div></div></div>
 <div id="friends" class="page"><h2>Friends</h2><div class="box"><input placeholder="Search people"></div>
-<div class="box empty"><div>👥</div><b>No people yet</b><p>Only real people who sign up will appear here.</p><br><button class="btn" onclick="invite()">Invite friends</button></div></div>
+<div class="box empty"><div>👥</div><b>No people yet</b><p>Only real people who sign up will appear here.</p><p class="small" id="inviteText"></p><br><button class="btn" onclick="invite()">Invite friends</button></div></div>
 <div id="watch" class="page"><h2>Watch</h2><div class="box empty"><div>📺</div><b>No videos yet</b></div></div>
 <div id="chat" class="page"><h2>Chats</h2><div class="box empty"><div>💬</div><b>No messages yet</b></div></div>
 <div id="alerts" class="page"><h2>Notifications</h2><div class="box empty"><div>🔔</div><b>No notifications</b></div></div>
